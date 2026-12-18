@@ -47,6 +47,16 @@ test('merge keys are plain keys', (t) => {
   t.is(merged.copy['<<'].x, 1)
 })
 
+test('whitespace-only lines in a block scalar with no content are empty', (t) => {
+  t.alike(parse('a: |+\n   \nb: 1\n'), { a: '\n', b: 1 })
+  t.alike(parse('a: |+\n\n   \n\nb: 1\n'), { a: '\n\n\n', b: 1 })
+  t.alike(parse('a: >+\n   \n\nb: 1\n'), { a: '\n\n', b: 1 })
+  t.alike(parse('a: |\n   \nb: 1\n'), { a: '', b: 1 })
+  t.alike(parse('a: |-\n   \nb: 1\n'), { a: '', b: 1 })
+  t.alike(parse('a:\n  b: |+\n     \n  c: 1\n'), { a: { b: '\n', c: 1 } })
+  t.alike(parse('- |+\n    \n- x\n'), ['\n', 'x'])
+})
+
 test('rejects invalid documents with YAMLError', (t) => {
   for (const source of [
     'x: 1\nx: 2\n',
