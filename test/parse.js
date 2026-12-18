@@ -127,6 +127,15 @@ test('errors carry position and a snippet, not the source', (t) => {
   }
 })
 
+test('document marker ends a block scalar that has only empty lines', (t) => {
+  t.is(parse('|\n   \n...\n'), '')
+  t.is(parse('|+\n   \n...\n'), '\n')
+  t.is(parse('--- >+\n  \n\n...\n'), '\n\n')
+  t.is(parse('|-\n  \n...\n# comment\n'), '')
+  t.exception(() => parse('--- |\n \n---\n'), /single document/)
+  t.exception(() => parse('|\n   \n---x\n'), YAMLError)
+})
+
 function json(value) {
   return JSON.stringify(value)
 }
