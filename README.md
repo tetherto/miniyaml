@@ -1,5 +1,8 @@
 # miniyaml
 
+> [!WARNING]
+> Note that this is an experimental module, not ready for production use. There are likely bugs or other issues.
+
 Small, fast YAML 1.2 `parse` and `stringify` for Bare and Node. No dependencies.
 
 ```
